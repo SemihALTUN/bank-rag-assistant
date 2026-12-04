@@ -1,15 +1,21 @@
 """Try the retriever from the terminal.
 
-Usage: python scripts/search.py "Kredi kartı yıllık aidatı ne zaman alınır?" [--mode hybrid|semantic|keyword]
+Usage: python scripts/search.py "Kredi kartı yıllık aidatı ne zaman alınır?" [--mode full|rerank|hybrid|semantic|keyword]
+
+  full    = query expansion + hybrid search + reranking (default)
+  rerank  = hybrid search + reranking
+  hybrid  = semantic + keyword (RRF)
 """
 import argparse
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.retrieval.embedder import embed_one  # noqa: E402
+from src.retrieval.retriever import retrieve  # noqa: E402
 from src.retrieval.store import connect, hybrid_search, keyword_search, semantic_search  # noqa: E402
 
 
@@ -24,9 +30,23 @@ def show(rank: int, text: str, meta: dict, score: float) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("question")
-    parser.add_argument("--mode", choices=["hybrid", "semantic", "keyword"], default="hybrid")
+    parser.add_argument("--mode", choices=["full", "rerank", "hybrid", "semantic", "keyword"], default="full")
     parser.add_argument("-k", type=int, default=5)
     args = parser.parse_args()
+
+    if args.mode in ("full", "rerank"):
+        start = time.time()
+        out = retrieve(args.question, top_k=args.k, expand=args.mode == "full")
+        if len(out["queries"]) > 1:
+            print("Expanded queries:")
+            for q in out["queries"][1:]:
+                print(f"  - {q}")
+        print(f"Reranked {out['candidates']} candidates in {time.time() - start:.1f}s")
+        if not out["confident"]:
+            print("!! Low confidence: no chunk clearly answers this question. The assistant should say so instead of guessing.")
+        for i, r in enumerate(out["results"], 1):
+            show(i, r["text"], r, r["rerank_score"])
+        return
 
     with connect() as conn:
         if args.mode == "keyword":

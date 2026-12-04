@@ -22,6 +22,7 @@ def main() -> None:
 
     with connect() as conn:
         create_schema(conn)
+        conn.execute("TRUNCATE chunks")  # rebuild from scratch so removed chunks don't linger
         insert_chunks(conn, records, vectors)
         count = conn.execute("SELECT count(*) FROM chunks").fetchone()[0]
     print(f"Stored {count} chunks in PostgreSQL")

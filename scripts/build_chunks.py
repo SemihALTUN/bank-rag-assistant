@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.ingestion.chunker import chunk_pages_by_size, chunk_regulation_by_article  # noqa: E402
 from src.ingestion.cleaner import clean_text  # noqa: E402
+from src.ingestion.dedup import deduplicate  # noqa: E402
 from src.ingestion.loader import load_directory  # noqa: E402
 
 RAW_DIR = ROOT / "data" / "raw"
@@ -32,6 +33,8 @@ def main() -> None:
         else:
             chunks.extend(chunk_pages_by_size(file_pages))
 
+    chunks, removed = deduplicate(chunks)
+
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     with OUT_FILE.open("w", encoding="utf-8") as f:
         for i, chunk in enumerate(chunks):
@@ -40,7 +43,7 @@ def main() -> None:
 
     counts = Counter(c.metadata["file"] for c in chunks)
     lengths = [len(c.text) for c in chunks]
-    print(f"Pages: {len(pages)} | Chunks: {len(chunks)} | Avg length: {sum(lengths) // len(lengths)} chars")
+    print(f"Pages: {len(pages)} | Chunks: {len(chunks)} (removed {removed} duplicates) | Avg length: {sum(lengths) // len(lengths)} chars")
     for name, count in sorted(counts.items()):
         print(f"  {name:45} {count:4} chunks")
     print(f"Saved to {OUT_FILE.relative_to(ROOT)}")

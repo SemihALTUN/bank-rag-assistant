@@ -1,0 +1,9 @@
+# Lightweight set for CI: everything the unit tests import, without torch / sentence-transformers.
+fastapi==0.162.5
+httpx==0.29.0
+ollama==0.6.3
+psycopg==3.3.9
+psycopg-binary==3.3.9
+pydantic==2.14.4
+pypdf==7.2.0
+pytest==8.4.2

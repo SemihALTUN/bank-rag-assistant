@@ -1,13 +1,6 @@
 import { useState } from "react";
+import { bankOf } from "../banks";
 import type { Source } from "../types";
-
-const BANKS: Record<string, { name: string; color: string }> = {
-  akbank: { name: "Akbank", color: "#c0645a" },
-  isbank: { name: "İş Bankası", color: "#5b7fa6" },
-  ziraat: { name: "Ziraat Bankası", color: "#c48a4e" },
-  garanti: { name: "Garanti BBVA", color: "#5f8f6e" },
-  bddk: { name: "BDDK", color: "#8a7aa8" },
-};
 
 interface Props {
   source: Source;
@@ -18,7 +11,7 @@ interface Props {
 
 export default function SourceCard({ source, index, cited, highlighted }: Props) {
   const [open, setOpen] = useState(false);
-  const bank = BANKS[source.bank] ?? { name: source.bank, color: "#a39a8c" };
+  const bank = bankOf(source.bank);
   const doc = source.document.replace(/-/g, " ");
   const score = Math.max(0, Math.min(1, source.score ?? 0));
 
@@ -26,12 +19,15 @@ export default function SourceCard({ source, index, cited, highlighted }: Props)
     <article
       id={`source-${source.id}`}
       className={`source ${cited ? "cited" : ""} ${highlighted ? "flash" : ""}`}
-      style={{ animationDelay: `${index * 60}ms`, ["--bank" as string]: bank.color }}
+      style={{ animationDelay: `${index * 60}ms` }}
     >
       <header className="source-head">
         <span className="source-num">{source.id}</span>
         <div className="source-meta">
-          <strong>{bank.name}</strong>
+          <strong>
+            <span className="dot" style={{ background: bank.color }} />
+            {bank.name}
+          </strong>
           <span>
             {doc} · s.{source.page}
             {source.article && ` · Madde ${source.article}`}
@@ -45,12 +41,12 @@ export default function SourceCard({ source, index, cited, highlighted }: Props)
           <div className="bar">
             <div style={{ width: `${Math.max(3, score * 100)}%`, animationDelay: `${200 + index * 60}ms` }} />
           </div>
-          <span>{score.toFixed(2)}</span>
+          <span>{score.toFixed(2).replace(".", ",")} uyum</span>
         </div>
       )}
 
       <p className={`source-text ${open ? "open" : ""}`}>{source.text}</p>
-      <button className="link" onClick={() => setOpen(!open)}>
+      <button className="link" onClick={() => setOpen(!open)} aria-expanded={open}>
         {open ? "Daha az göster" : "Metnin tamamı"}
       </button>
     </article>

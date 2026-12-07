@@ -2,7 +2,8 @@
 const PATHS: Record<string, string> = {
   menu: "M4 7h16M4 12h16M4 17h10",
   close: "M6 6l12 12M18 6L6 18",
-  send: "M5 12h13M13 6l6 6-6 6",
+  send: "M12 19V5M6 11l6-6 6 6",
+  sidebar: "M4 5h16v14H4zM9 5v14",
   arrow: "M9 6l6 6-6 6",
   doc: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
   shield: "M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z M9 12l2 2 4-4",

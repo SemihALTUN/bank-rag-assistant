@@ -1,0 +1,5 @@
+# Store text files with LF in the repo; Git converts them for Windows checkouts.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.gif binary

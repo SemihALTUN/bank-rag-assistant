@@ -1,18 +1,12 @@
+import { BANKS, TOTAL_DOCS } from "../banks";
 import { Icon } from "./Icons";
-
-const BANKS = [
-  { name: "Akbank", color: "#c0645a" },
-  { name: "Garanti BBVA", color: "#5f8f6e" },
-  { name: "İş Bankası", color: "#5b7fa6" },
-  { name: "Ziraat Bankası", color: "#c48a4e" },
-  { name: "BDDK yönetmelikleri", color: "#8a7aa8" },
-];
+import { LogoTile } from "./Logo";
 
 const SAFETY = [
-  { icon: "lock", text: "Yerel model, veri dışarı çıkmaz" },
-  { icon: "eye", text: "TCKN, IBAN, kart, telefon maskelenir" },
-  { icon: "shield", text: "Prompt injection engellenir" },
-  { icon: "check", text: "Kaynak yoksa uydurmaz" },
+  { icon: "lock", text: "Yerel model", hint: "Veri dışarı çıkmaz" },
+  { icon: "eye", text: "KVKK maskeleme", hint: "TCKN, IBAN, kart, telefon" },
+  { icon: "shield", text: "Injection engeli", hint: "Zararlı komutlar engellenir" },
+  { icon: "check", text: "Uydurma yok", hint: "Kaynak yoksa cevap vermez" },
 ];
 
 const PIPELINE = ["Sorgu genişletme", "Hibrit arama", "Yeniden sıralama", "Kaynaklı cevap"];
@@ -28,29 +22,30 @@ export default function Sidebar({ open, onClose, onNewChat, canReset }: Props) {
   return (
     <>
       <div className={`scrim menu-scrim ${open ? "show" : ""}`} onClick={onClose} />
-      <aside className={`sidebar ${open ? "open" : ""}`}>
+      <aside className={`sidebar ${open ? "open" : ""}`} aria-label="Menü">
         <div className="brand">
-          <div className="brand-mark">₺</div>
-          <div>
+          <LogoTile size={40} />
+          <div className="brand-text">
             <strong>BankRAG</strong>
             <span>Sözleşme Asistanı</span>
           </div>
-          <button className="icon-btn only-compact" onClick={onClose} aria-label="Kapat">
+          <button className="icon-btn only-compact" onClick={onClose} aria-label="Menüyü kapat">
             <Icon name="close" />
           </button>
         </div>
 
         <button className="new-chat" onClick={onNewChat} disabled={!canReset}>
-          <Icon name="plus" /> Yeni sohbet
+          <Icon name="plus" size={16} /> Yeni sohbet
         </button>
 
         <section className="side-section">
-          <h3>Kapsam</h3>
+          <h3>Kapsam · {TOTAL_DOCS} belge</h3>
           <ul className="bank-list">
-            {BANKS.map((b) => (
-              <li key={b.name}>
+            {Object.entries(BANKS).map(([key, b]) => (
+              <li key={key}>
                 <span className="dot" style={{ background: b.color }} />
-                {b.name}
+                <span className="bank-name">{key === "bddk" ? "BDDK yönetmelikleri" : b.name}</span>
+                <span className="bank-count">{b.docs}</span>
               </li>
             ))}
           </ul>
@@ -58,13 +53,11 @@ export default function Sidebar({ open, onClose, onNewChat, canReset }: Props) {
 
         <section className="side-section">
           <h3>Güvenlik</h3>
-          <ul className="safety-list">
+          <ul className="safety-grid">
             {SAFETY.map((s) => (
-              <li key={s.text}>
-                <span className="safety-icon">
-                  <Icon name={s.icon} size={14} />
-                </span>
-                {s.text}
+              <li key={s.text} title={s.hint}>
+                <Icon name={s.icon} size={16} />
+                <span>{s.text}</span>
               </li>
             ))}
           </ul>
@@ -72,15 +65,16 @@ export default function Sidebar({ open, onClose, onNewChat, canReset }: Props) {
 
         <section className="side-section">
           <h3>Nasıl çalışır</h3>
-          <ol className="pipeline-list">
+          <div className="pipeline-bar" aria-hidden="true">
             {PIPELINE.map((p) => (
-              <li key={p}>{p}</li>
+              <span key={p} />
             ))}
-          </ol>
+          </div>
+          <p className="pipeline-text">{PIPELINE.join(" → ")}</p>
         </section>
 
         <div className="side-foot">
-          <Icon name="layers" size={14} /> Qwen3 8B · bge-m3 · pgvector
+          <span className="live-dot" /> Qwen3 8B · bge-m3 · pgvector
         </div>
       </aside>
     </>

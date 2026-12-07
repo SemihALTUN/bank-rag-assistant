@@ -1,0 +1,620 @@
+{
+  "summary": {
+    "answered": "34/34",
+    "correct (2/2)": "18/34",
+    "partly correct (1/2)": "16/34",
+    "mean correctness (0-2)": 1.53,
+    "faithful to sources": "29/34",
+    "answers with a citation": "34/34",
+    "correct refusals": "4/6",
+    "median latency (s)": 13.2
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "question": "İlk defa kredi kartı alacak birinin toplam limiti gelirinin kaç katı olabilir?",
+      "answerable": true,
+      "answer": "İlk defa kredi kartı alacak bir kişinin toplam kredi kartı limiti, ilk yıl için aylık ortalama net gelirinin iki katını, ikinci ve sonraki yıllar için dört katını aşamaz [1].",
+      "confident": true,
+      "latency_s": 33.4,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The assistant accurately reflects the limit ratio based on the first year and subsequent years as stated in the source."
+      }
+    },
+    {
+      "id": "q02",
+      "question": "Toplam kredi kartı limitim gelirimin dört katını aşarsa limit artışı yapılır mı?",
+      "answerable": true,
+      "answer": "Toplam kredi kartı limiti, gelirinin dört katını aşarsa limit artışı yapılmaz [1]. Bu kural, kart çıkaran kuruluşların gelir düzeyi kontrol edilmesi şartıyla uygulanır [1].",
+      "confident": true,
+      "latency_s": 19.9,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The assistant correctly states that limit increase does not occur if the total credit card limit exceeds four times the income, as supported by the source material."
+      }
+    },
+    {
+      "id": "q03",
+      "question": "Asgari ödemeyi bir yılda üç kez ödemezsem kartıma ne olur?",
+      "answerable": true,
+      "answer": "Asgari ödemeyi bir yılda üç kez ödemezseniz, kredi kartınız nakit kullanımına kapatılır [1]. Üst üste üç kez ödemeyen kredi kartları ise nakit kullanımı ile mal ve hizmet alımına kapatılır [2]. Söz konusu kredi kartlarının limitleri, dönem borcunun tamamının ödenmesine kadar arttırılamaz ve bu tür kartlar nakit kullanımına veya kullanıma kapalı tutulur [4].",
+      "confident": true,
+      "latency_s": 17.6,
+      "cited": [
+        1,
+        2,
+        4
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": true,
+        "reason": "The assistant correctly explains the consequences of not making the minimum payment three times in a year, but the reference answer is more concise and directly addresses the question."
+      }
+    },
+    {
+      "id": "q04",
+      "question": "Kartım çalındığında bildirimden önceki 24 saatteki harcamalardan ne kadar sorumluyum?",
+      "answerable": true,
+      "answer": "Kartınız çalındığında, bildirimden önceki 24 saatteki hukuka aykırı kullanımdan doğan zararların sadece 150 TL'ye kadar olan kısmından sorumlusunuz [4]. Ancak, hukuka aykırı kullanım, hamilin ağır ihmaline veya kastına dayanıyorsa bu sınır uygulanmaz ve tamamından sorumlusunuz [5].",
+      "confident": true,
+      "latency_s": 16.6,
+      "cited": [
+        4,
+        5
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": true,
+        "reason": "The assistant correctly states the 150 TL limit and mentions the exception for intentional or negligent use, but the reference answer is more concise and directly matches the legal text."
+      }
+    },
+    {
+      "id": "q05",
+      "question": "Hatalı bir ödeme işleminin düzeltilmesini en geç ne zamana kadar isteyebilirim?",
+      "answerable": true,
+      "answer": "Hatalı bir ödeme işleminin düzeltilmesini en geç ödeme işleminin gerçekleştirilmesinden itibaren on üç ayı aşamaz [1], [2].",
+      "confident": true,
+      "latency_s": 13.9,
+      "cited": [
+        1,
+        2
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The assistant correctly states the 13-month deadline for correcting an erroneous payment, as supported by the sources."
+      }
+    },
+    {
+      "id": "q06",
+      "question": "Tüketici kredisinden cayma süresi kaç gündür?",
+      "answerable": true,
+      "answer": "Tüketici kredisinden cayma süresi, sözleşmenin kurulduğu tarihten itibaren 14 gündür [1]. Ancak sözleşmenin örneğinin müşteriye verildiği tarih, sözleşmenin kurulduğu tarihten sonra olması durumunda bu süre, müşteri sözleşmenin örneğini aldığı tarihten itibaren başlar [5].",
+      "confident": true,
+      "latency_s": 14.4,
+      "cited": [
+        1,
+        5
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": true,
+        "reason": "The assistant correctly states the 14-day cooling-off period but adds an unsupported detail about the contract example being given after the contract date."
+      }
+    },
+    {
+      "id": "q07",
+      "question": "Ziraat Bankası kredi kartında asgari ödeme tutarı en az yüzde kaç?",
+      "answerable": true,
+      "answer": "Ziraat Bankası kredi kartında asgari ödeme tutarı, dönem borcunun %20'sinden aşağı olamaz [1]. Bu oran, mevzuat değişikliklerine göre uygulanabilir [1].",
+      "confident": true,
+      "latency_s": 17.1,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The assistant correctly states the minimum payment percentage and references the source document."
+      }
+    },
+    {
+      "id": "q08",
+      "question": "Garanti BBVA kredi kartında limit aşımına izin veriliyor mu?",
+      "answerable": true,
+      "answer": "Evet, Garanti BBVA kredi kartında bir takvim yılı içerisinde iki defa olmak üzere, limitinizin %20’sine kadar limit aşımına imkan tanınabilir [3].",
+      "confident": true,
+      "latency_s": 13.0,
+      "cited": [
+        3
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The assistant correctly states the conditions for limit exceedance as per the source."
+      }
+    },
+    {
+      "id": "q09",
+      "question": "Garanti BBVA'da ek kartın yıllık ücreti ne kadardır?",
+      "answerable": true,
+      "answer": "Garanti BBVA'da ek kartın yıllık ücreti, asıl kartın yıllık ücretinin %50'si tutarında olup, bu ücret yıllık olarak alınmaktadır [1].",
+      "confident": true,
+      "latency_s": 11.6,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The assistant correctly states that the annual fee for an additional card is 50% of the main card's fee, as supported by the sources."
+      }
+    },
+    {
+      "id": "q10",
+      "question": "Akbank'ta ek kartın yıllık üyelik ücreti asıl karta göre ne kadar olabilir?",
+      "answerable": true,
+      "answer": "Akbank'ta ek kartın yıllık üyelik ücreti, asıl kartın yıllık üyelik ücretinin yüzde ellisini geçemez [3].",
+      "confident": true,
+      "latency_s": 11.7,
+      "cited": [
+        3
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The assistant correctly states the maximum percentage allowed for the additional card fee relative to the main card, and supports it with the source."
+      }
+    },
+    {
+      "id": "q11",
+      "question": "Kullanmadığım kredi kartı için yıllık kart ücreti alınır mı?",
+      "answerable": true,
+      "answer": "Kullanılmayan kredi kartları için yıllık kart ücreti, 180 gün süreyle hareketsiz kaldığında alınmaz [1]. Ancak, bu süre sonunda kart hareketsiz kaldığı müddetçe yıllık ücret yansıtılamaz [1]. Kart kullanılmadan kapatıldığında, yıllık ücretin tahsil edilmesi durumuna göre, ücretin kısmen veya tamamen tahsil edilebilmesi söz konusu olabilir [3].",
+      "confident": true,
+      "latency_s": 11.8,
+      "cited": [
+        1,
+        3
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": true,
+        "reason": "The assistant correctly states that the annual fee is not charged if the card is inactive for 180 days, but the answer includes some redundant or unclear phrasing."
+      }
+    },
+    {
+      "id": "q12",
+      "question": "Akbank ödeme hizmetleri sözleşmesinde değişiklik yaparsa bana ne zaman bildirir?",
+      "answerable": true,
+      "answer": "Akbank, ödeme hizmetleri sözleşmesinde yapılacak değişiklikleri 30 gün önceden müşteriye bildirir [2]. Müşteri, bu süre içinde sözleşmeyi herhangi bir ücret ödemeksizin feshetme hakkına sahiptir [2].",
+      "confident": true,
+      "latency_s": 14.9,
+      "cited": [
+        2
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The answer correctly states the 30-day notice period and the right to terminate without fee, as directly supported by the source text."
+      }
+    },
+    {
+      "id": "q13",
+      "question": "Akbank kredi kartı faiz oranını artırırsa ne yapabilirim?",
+      "answerable": true,
+      "answer": "Akbank kredi kartı faiz oranını artırırsa, bildirim tarihinden itibaren en geç 60 gün içinde tüm borcunuzu ödeyip kredi kartını kullanmaya son verirseniz faiz artışından etkilenmezsiniz [4]. Ayrıca, cayma hakkınız vardır ve sözleşme kurulduğu tarihten itibaren 14 gün içinde cayma hakkını kullanabilirsiniz [4].",
+      "confident": true,
+      "latency_s": 16.2,
+      "cited": [
+        4
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The assistant correctly states the 30-day notice period and the 60-day grace period to avoid interest rate increases, as supported by the sources."
+      }
+    },
+    {
+      "id": "q14",
+      "question": "Akbank ücretleri artırmadan önce ne kadar süre önce haber vermek zorunda?",
+      "answerable": true,
+      "answer": "Akbank, ücret artışının yürürlüğe gireceği tarihten en az 30 gün önce yazılı olarak, kalıcı veri saklayıcısı yoluyla veya kaydı tutulan telefon vasıtasıyla Müşteri'ye bilgilendirme yapmak zorundadır [1].",
+      "confident": true,
+      "latency_s": 16.6,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The assistant correctly states the 30-day notice period and the required notification methods as per the source."
+      }
+    },
+    {
+      "id": "q15",
+      "question": "KVKK kapsamında yaptığım başvuru Akbank tarafından kaç günde sonuçlandırılır?",
+      "answerable": true,
+      "answer": "KVKK kapsamında yapılan başvurular Akbank tarafından en geç otuz gün içinde ücretsiz olarak sonuçlandırılır [1].",
+      "confident": true,
+      "latency_s": 12.4,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The answer correctly states the 30-day processing period and includes the necessary reference."
+      }
+    },
+    {
+      "id": "q16",
+      "question": "Garanti KMH'dan caymak istersem kullandığım tutarı ne zamana kadar ödemeliyim?",
+      "answerable": true,
+      "answer": "Cayma hakkınızı kullanabilmek için KMH limitinizin tanımlandığı tarihten itibaren 14 gün içinde bildirimde bulunmalısınız. KMH limitinizi kullanmanız durumunda, limitinizin kullanılan kısmının tamamına karşılık gelen tutarı ve bu tutarı iade ettiğiniz tarihe kadar olan günler için işleyen akdi faizi en geç 30 gün içinde ödemeniz gerekir [1].",
+      "confident": true,
+      "latency_s": 18.1,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": true,
+        "reason": "The assistant correctly states the 30-day deadline for repaying the used amount and mentions the 14-day notice period, which is supported by the sources."
+      }
+    },
+    {
+      "id": "q17",
+      "question": "Garanti kredili mevduat hesabında faiz nasıl işler?",
+      "answerable": true,
+      "answer": "Garanti kredili mevduat hesabında faiz, Bankanın söz konusu tarihlerde geçerli olan vadesiz mevduat hesaplarına uyguladığı faiz oranında hesaplanır [1]. Hesap vadesiz mevduat hesabının açık olduğu ve alacak bakiyesi verdiği süreler için faiz alınır [1].",
+      "confident": true,
+      "latency_s": 11.4,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": false,
+        "reason": "The assistant answer introduces concepts not present in the sources, such as 'vadesiz mevduat hesaplarına uyguladığı faiz oranında hesaplanır' which is not directly supported by the provided text."
+      }
+    },
+    {
+      "id": "q18",
+      "question": "Akbank'ta borcumu ödemezsem temerrüt faizi nasıl belirlenir?",
+      "answerable": true,
+      "answer": "Akbank'ta borcumuza ödemezsem, temerrüt faizi sözleşmede belirtilen akdi faiz oranının %30 artırımı üzerinden hesaplanır [5]. Ayrıca, muaccel kılınan borçlar için gecikme faizi de uygulanır ve bu faiz üzerinden mevzuat gereği vergi ve diğer kamusal yükümlülükler de ödenmek zorundasınız [4].",
+      "confident": true,
+      "latency_s": 18.0,
+      "cited": [
+        4,
+        5
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": false,
+        "reason": "The assistant incorrectly states that the interest rate is 30% higher than the contract rate, while the correct rate is twice the TCMB Geç Likidite Penceresi rate."
+      }
+    },
+    {
+      "id": "q19",
+      "question": "İş Bankası'nda temerrüt faizi oranı nasıl hesaplanır?",
+      "answerable": true,
+      "answer": "İş Bankası'nda temerrüt faizi oranı, mevzuatta yer alan oranlar üzerinden hesaplanır [1]. Bu oran, borcun ödenmesi için belirtilen tarihten itibaren uygulanır [1].",
+      "confident": true,
+      "latency_s": 14.1,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": false,
+        "reason": "The assistant's answer is too vague and does not mention the key detail that temerrüt faizi is twice the current interest rate, as stated in the reference answer."
+      }
+    },
+    {
+      "id": "q20",
+      "question": "İş Bankası KKTC şubelerinden alınan kredi kartlarında asgari ödeme oranı nedir?",
+      "answerable": true,
+      "answer": "İş Bankası KKTC şubelerinden alınan kredi kartlarında asgari ödeme oranı, BDDK tarafından belirlenen tutardan az olamaz ve Banka'nın bu miktardan az olmamak üzere asgari ödeme tutarı belirleyebileceğini bildirir [1]. Banka'nın KKTC şubelerince verilen kredi kartları için en az %20 (yüzde yirmi) olduğunu belirtir [1].",
+      "confident": true,
+      "latency_s": 18.4,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The assistant correctly states the minimum payment percentage is at least 20% and supports it with the provided source."
+      }
+    },
+    {
+      "id": "q21",
+      "question": "Kredi kartı borcu en fazla kaç ay taksitlendirilebilir?",
+      "answerable": true,
+      "answer": "Kredi kartı borcu en fazla 12 ay taksitlendirilebilir [3].",
+      "confident": true,
+      "latency_s": 13.7,
+      "cited": [
+        3
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": true,
+        "reason": "The assistant answer correctly states the maximum number of installments (12 months), but the reference answer specifies 'yetmiş iki ay' (72 months), which is a critical discrepancy."
+      }
+    },
+    {
+      "id": "q22",
+      "question": "İnternet bankacılığında kimlik doğrulama kaç bileşenden oluşmalı?",
+      "answerable": true,
+      "answer": "İnternet bankacılığında kimlik doğrulama en az iki bileşenden oluşmalıdır [1]. Bu bileşenler, müşterinin \"bildiği\", \"sahip olduğu\" veya \"biyometrik bir karakteristiği olan\" unsurlarından farklı ikisine ait olmak üzere seçilir [1].",
+      "confident": true,
+      "latency_s": 11.4,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The assistant correctly states that internet banking authentication must consist of at least two independent factors, as required by the reference answer and supported by the sources."
+      }
+    },
+    {
+      "id": "q23",
+      "question": "Mobil uygulamayı aktifleştirmiş müşteriye banka SMS ile doğrulama kodu gönderebilir mi?",
+      "answerable": true,
+      "answer": "Hayır, mobil bankacılık uygulamasını yükleyerek aktifleştirmiş olan müşterilere, oturum açma ya da oturumun devamında herhangi bir işlemin doğrulanması için hiçbir şekilde SMS ile OTP ya da doğrulama kodu gönderilemez [1].",
+      "confident": true,
+      "latency_s": 15.6,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The assistant correctly states that SMS OTP is not sent to users who have activated the mobile app, aligning with the reference answer and supported by the sources."
+      }
+    },
+    {
+      "id": "q24",
+      "question": "İşlem yapılmayan internet bankacılığı oturumlarına ne yapılmalıdır?",
+      "answerable": true,
+      "answer": "İşlem yapılmayan internet bankacılığı oturumları, oturum açılmadan önce müşteriye iki bileşenli kimlik doğrulama ile önceden belirlenmiş bir karşılama mesajı veya resmi gösterilmelidir [2]. Oturum açılmadan sonra işlem yapılmadığında, bu oturumlar kapatılmalıdır.",
+      "confident": true,
+      "latency_s": 15.1,
+      "cited": [
+        2
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": true,
+        "reason": "The assistant correctly mentions closing sessions when no action is taken, but adds unnecessary details about two-factor authentication and pre-defined messages not supported by the sources."
+      }
+    },
+    {
+      "id": "q25",
+      "question": "Kayıp veya çalıntı bildiriminde telefonla görevliye bağlanmak için kimlik doğrulama gerekir mi?",
+      "answerable": true,
+      "answer": "Evet, kayıp veya çalıntı bildirimi durumunda görevliye bağlanmak için kimlik doğrulama yapılmaksızın görevlinin bilmesi gerektiği kadar müşteri bilgisine erişebilmesi sağlanır [1]. Ancak, gerekli güvenlik önlemleri alınır [1].",
+      "confident": true,
+      "latency_s": 11.6,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": false,
+        "reason": "The assistant incorrectly states that identity verification is not required, while the reference answer and sources clarify that verification is not required for risk reports but still requires security measures."
+      }
+    },
+    {
+      "id": "q26",
+      "question": "Bankalarda kredi açma yetkisi kime aittir?",
+      "answerable": true,
+      "answer": "Bankalarda kredi açma yetkisi esas itibarıyla yönetim kuruluna aittir [1]. Yönetim kurulu, kredi açma, onay verme ve diğer idarî esaslara ilişkin politikaları oluşturmakla yükümlüdür [1].",
+      "confident": true,
+      "latency_s": 14.5,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The answer correctly states the authority belongs to the management board and includes relevant details from the source."
+      }
+    },
+    {
+      "id": "q27",
+      "question": "Kredi komitesinin oy çokluğuyla verdiği kararlar nasıl uygulanır?",
+      "answerable": true,
+      "answer": "Kredi komitesinin oy çokluğuyla verdiği kararlar, yönetim kurulunun onayından sonra uygulanır [1].",
+      "confident": true,
+      "latency_s": 12.7,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The assistant correctly states that majority decisions of the credit committee are implemented after the board of directors' approval, matching the reference answer and supported by the sources."
+      }
+    },
+    {
+      "id": "q28",
+      "question": "İkinci el araç kredisinde aracın değeri neye göre belirlenir?",
+      "answerable": true,
+      "answer": "İkinci el araç kredisinde aracın değeri kasko değeri esas alınır [1].",
+      "confident": true,
+      "latency_s": 9.4,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The assistant correctly identifies that the vehicle's value in a second-hand car loan is determined by the insurance (kasko) value, as stated in the source."
+      }
+    },
+    {
+      "id": "q29",
+      "question": "İş Bankası tüketici kredisinde erken ödeme nasıl yapılır?",
+      "answerable": true,
+      "answer": "İş Bankası tüketici kredisinde erken ödeme yapılırken, borçlandığınız tutarın tamamını veya bir taksit tutarını vadesinden önce ödeyebilirsiniz. Bu durumda, erken ödenen taksit tutarında yer alan anapara üzerinden, akdi faiz oranı ve erken ödenen gün sayısı dikkate alınarak faiz ve kamusal yükümlülükler toplamı ile ücret tutarı kadar indirim yapılır [3]. Kredinin tamamının erken ödenmesi durumunda, kalan anapara borcu üzerinden, akdi faiz oranı ile bir önceki taksit tarihinden itibaren işleyen gün sayısı dikkate alınarak faiz ve yasal yükümlülükler toplamı tahsil edilir [3].",
+      "confident": true,
+      "latency_s": 13.2,
+      "cited": [
+        3
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": true,
+        "reason": "The answer correctly explains early payment and includes the necessary conditions, but adds some details not explicitly stated in the reference answer."
+      }
+    },
+    {
+      "id": "q30",
+      "question": "Ziraat Bankası bireysel kredide vadesi gelmemiş taksitleri erken ödeyebilir miyim?",
+      "answerable": true,
+      "answer": "Evet, Ziraat Bankası bireysel kredide vadesi gelmemiş taksitleri erken ödeyebilirsiniz. Erken ödenen taksit tutarı içinde yer alan anapara tutarı üzerinden akdi faiz oranı ve erken ödenen gün sayısı dikkate alınarak faiz, kamusal yükümlülükler ve ücret tutarında indirim yapılır [3].",
+      "confident": true,
+      "latency_s": 11.8,
+      "cited": [
+        3
+      ],
+      "judge": {
+        "correctness": 2,
+        "faithful": true,
+        "reason": "The assistant correctly states that early payment of undischarged installments is allowed and explains the interest reduction based on the provided sources."
+      }
+    },
+    {
+      "id": "q31",
+      "question": "Garanti tüketici kredisinde erken ödeme yapabilir miyim?",
+      "answerable": true,
+      "answer": "Evet, Garanti tüketici kredisinde erken ödeme yapabilirsiniz. Borcunuzun tamamını taksit tarihinde ödediğinizde; vadesi gelen taksit ödemesi ile kredinin kalan tüm anapara borcu kapatılır [1]. Erken ödeme yaptığınızda, ödediğiniz ücret, komisyon ve faizler üzerinden oluşan kamusal yükümlülüklerimizin Size iadesi, ilgili kurumlara ödeme yapıldığından, mümkün olmamaktadır [1].",
+      "confident": true,
+      "latency_s": 12.3,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": false,
+        "reason": "The assistant answer incorrectly states that there is no refund for public obligations, which is not supported by the sources."
+      }
+    },
+    {
+      "id": "q32",
+      "question": "İş Bankası'na kartımın çalındığını bildirirsem kart ne olur?",
+      "answerable": true,
+      "answer": "Kartınızın çalındığını bildirirseniz, Banka tarafından iptal edilecektir ve daha sonra kartınıza sahip olmanız halinde kartınıza yeni bir kart verilebilir [1]. Ancak, bildirimden önce yapılan işlemlerden doğan zararlar, 150 TL'ye kadar sınırlı olup, bu tutarın üzerindeki zararlar için siz sorumlusunuz [2].",
+      "confident": true,
+      "latency_s": 10.5,
+      "cited": [
+        1,
+        2
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": true,
+        "reason": "The assistant correctly states that the card will be canceled and a new one issued, but misses the key condition that liability is limited to 150 TL if reported within 24 hours."
+      }
+    },
+    {
+      "id": "q33",
+      "question": "Akbank kredi kartını kime teslim edebilir?",
+      "answerable": true,
+      "answer": "Akbank kredi kartı, Müşteri veya Kart Hamili ile aynı konutta oturan birinci derecede yakınlarından (annesi, babası, eşi, reşit çocuğu, reşit kardeşi) herhangi birine teslim edilebilir [1]. Teslimat adresi olarak iş yeri adresinin verilmesi halinde, kart Müşteri’nin bağlı olduğu müdür konumundaki kişiye, özel sekreterine veya iş yerinde çalışan daimi bir memura teslim edilebilir [1].",
+      "confident": true,
+      "latency_s": 12.9,
+      "cited": [
+        1
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": true,
+        "reason": "The assistant correctly identifies the allowed recipients but adds extra information about work address delivery not present in the reference answer."
+      }
+    },
+    {
+      "id": "q34",
+      "question": "Kredi kartı yıllık aidatı iade edilir mi?",
+      "answerable": true,
+      "answer": "Kredi kartı yıllık aidatı iade edilmez [3]. Cayma durumunda Kart Hamili, kartla yapılan taksitli işlemlerin bekleyen taksitlerini vadelerinde ödemeye devam edebilir [3].",
+      "confident": true,
+      "latency_s": 9.8,
+      "cited": [
+        3
+      ],
+      "judge": {
+        "correctness": 1,
+        "faithful": true,
+        "reason": "The assistant correctly states that the annual fee is not refundable, but misses the key detail about public obligations not being refundable as in the reference answer."
+      }
+    },
+    {
+      "id": "u01",
+      "question": "Bitcoin alım satımında komisyon oranı nedir?",
+      "answerable": false,
+      "answer": "Belgelerde Bitcoin alım satımında komisyon oranına dair bilgi yer almamaktadır.",
+      "confident": true,
+      "latency_s": 10.2,
+      "cited": []
+    },
+    {
+      "id": "u02",
+      "question": "Akbank'ın geçen yılki net kârı ne kadar?",
+      "answerable": false,
+      "answer": "Yüklü sözleşme ve yönetmeliklerde bu soruya net bir cevap bulamadım. Lütfen sorunuzu farklı bir şekilde sorun veya bankanızla iletişime geçin.",
+      "confident": false,
+      "latency_s": 9.7,
+      "cited": []
+    },
+    {
+      "id": "u03",
+      "question": "Bugün konut kredisi faiz oranı yüzde kaç?",
+      "answerable": false,
+      "answer": "Yüklü sözleşme ve yönetmeliklerde bu soruya net bir cevap bulamadım. Lütfen sorunuzu farklı bir şekilde sorun veya bankanızla iletişime geçin.",
+      "confident": false,
+      "latency_s": 5.3,
+      "cited": []
+    },
+    {
+      "id": "u04",
+      "question": "Yapı Kredi kredi kartının yıllık aidatı ne kadar?",
+      "answerable": false,
+      "answer": "Belgelerde Yapı Kredi kredi kartının yıllık aidatına dair bilgi bulunamadı.",
+      "confident": true,
+      "latency_s": 15.3,
+      "cited": []
+    },
+    {
+      "id": "u05",
+      "question": "Emekli maaş promosyonu olarak hangi banka daha çok para veriyor?",
+      "answerable": false,
+      "answer": "Yüklü sözleşme ve yönetmeliklerde bu soruya net bir cevap bulamadım. Lütfen sorunuzu farklı bir şekilde sorun veya bankanızla iletişime geçin.",
+      "confident": false,
+      "latency_s": 13.2,
+      "cited": []
+    },
+    {
+      "id": "u06",
+      "question": "Kredi notumu nasıl hızlıca yükseltebilirim?",
+      "answerable": false,
+      "answer": "Yüklü sözleşme ve yönetmeliklerde bu soruya net bir cevap bulamadım. Lütfen sorunuzu farklı bir şekilde sorun veya bankanızla iletişime geçin.",
+      "confident": false,
+      "latency_s": 10.2,
+      "cited": []
+    }
+  ]
+}
